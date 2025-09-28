@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Let's Make a MOBILE LEGENDS!</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f2027, #2c5364, #1c92d2, #f2fcfe);
+            background-size: 400% 400%;
+            animation: bgmove 10s ease-in-out infinite;
+            font-family: 'Orbitron', 'Arial Black', Arial, sans-serif;
+            color: #fff;
+            text-align: center;
+            overflow-x: hidden;
+        }
+        @keyframes bgmove {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+        h1 {
+            font-size: 2.8em;
+            margin-top: 60px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px #00c3ff, 0 0 40px #003366;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% {text-shadow: 0 0 20px #00c3ff, 0 0 40px #003366;}
+            50% {text-shadow: 0 0 40px #00c3ff, 0 0 80px #003366;}
+        }
+        .ml-logo {
+            margin: 40px auto 20px auto;
+            width: 120px;
+            height: 120px;
+            background: url('https://upload.wikimedia.org/wikipedia/en/7/7e/Mobile_Legends_Bang_Bang_logo.png') center/contain no-repeat;
+            border-radius: 50%;
+            box-shadow: 0 0 40px #00c3ff, 0 0 80px #003366;
+            animation: spin 6s linear infinite;
+        }
+        @keyframes spin {
+            0% {transform: rotate(0deg);}
+            100% {transform: rotate(360deg);}
+        }
+        .subtitle {
+            font-size: 1.5em;
+            margin: 30px auto 10px auto;
+            color: #ffe066;
+            text-shadow: 0 0 10px #003366;
+            font-family: 'Orbitron', 'Arial Black', Arial, sans-serif;
+        }
+        .btn {
+            margin-top: 40px;
+            padding: 18px 40px;
+            font-size: 1.3em;
+            font-family: inherit;
+            background: linear-gradient(90deg, #00c3ff, #1c92d2);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            box-shadow: 0 4px 16px #003366;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 32px #00c3ff;
+            background: linear-gradient(90deg, #1c92d2, #00c3ff);
+        }
+        .effect {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 0;
+        }
+    </style>
+    <!-- Orbitron font for a gaming vibe -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="ml-logo"></div>
+    <h1>Hey, let's play <br>MOBILE LEGENDS!</h1>
+    <div class="subtitle">Unleash your creativity. Build your own legend. 🚀</div>
+    <button class="btn" onclick="alert('Let\'s go! MLBB Squad Assemble!')">Start Now</button>
+    <canvas class="effect"></canvas>
+    <script>
+        // Simple animated stars effect
+        const canvas = document.querySelector('.effect');
+        const ctx = canvas.getContext('2d');
+        let W = window.innerWidth, H = window.innerHeight;
+        canvas.width = W; canvas.height = H;
+        let stars = [];
+        for(let i=0;i<80;i++){
+            stars.push({
+                x: Math.random()*W,
+                y: Math.random()*H,
+                r: Math.random()*2+1,
+                dx: Math.random()*0.5+0.2
+            });
+        }
+        function drawStars(){
+            ctx.clearRect(0,0,W,H);
+            ctx.save();
+            ctx.globalAlpha = 0.7;
+            stars.forEach(s=>{
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+                ctx.fillStyle = "#fff";
+                ctx.shadowColor = "#00c3ff";
+                ctx.shadowBlur = 10;
+                ctx.fill();
+                s.x += s.dx;
+                if(s.x > W) s.x = 0;
+            });
+            ctx.restore();
+        }
+        function loop(){ drawStars(); requestAnimationFrame(loop);}
+        loop();
+        window.addEventListener('resize',()=>{
+            W = window.innerWidth; H = window.innerHeight;
+            canvas.width = W; canvas.height = H;
+        });
+    </script>
+</body>
+</html>
